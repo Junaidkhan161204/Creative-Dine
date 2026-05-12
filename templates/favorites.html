@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">
+    My Favorite Recipes
+</h2>
+
+<div class="row">
+
+{% for recipe in recipes %}
+
+<div class="col-md-4">
+
+    <div class="card mb-4 shadow">
+
+        <img src="{{ url_for('static',
+        filename='uploads/' + recipe.image) }}"
+        height="250"
+        class="card-img-top">
+
+        <div class="card-body">
+
+            <h4>{{ recipe.title }}</h4>
+
+            <p>
+                ⭐ {{ recipe.rating }}/5
+            </p>
+
+            <a href="/recipe/{{ recipe.id }}"
+               class="btn btn-primary">
+               View
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}

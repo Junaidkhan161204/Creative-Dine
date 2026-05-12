@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1 class="mb-4">Recipe Dashboard</h1>
+<div class="row mb-4">
+
+    <div class="col-md-3">
+
+        <div class="card p-3 shadow text-center">
+
+            <h3>{{ total_recipes }}</h3>
+
+            <p>Total Recipes</p>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card p-3 shadow text-center">
+
+            <h3>{{ total_users }}</h3>
+
+            <p>Total Users</p>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card p-3 shadow text-center">
+
+            <h3>{{ total_comments }}</h3>
+
+            <p>Total Comments</p>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card p-3 shadow text-center">
+
+            <h3>{{ total_favorites }}</h3>
+
+            <p>Total Favorites</p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="row">
+
+{% for recipe in recipes %}
+
+<div class="col-md-4">
+
+    <div class="card shadow mb-4">
+
+        <img src="{{ url_for('static',
+        filename='uploads/' + recipe.image) }}"
+        class="card-img-top"
+        height="250">
+
+        <div class="card-body">
+
+            <h3>{{ recipe.title }}</h3>
+
+            <p>
+                <strong>Category:</strong>
+                {{ recipe.category }}
+            </p>
+            <p>
+    <strong>Rating:</strong>
+    ⭐ {{ recipe.rating }}/5
+</p>
+
+            <p>
+                <strong>Allergy:</strong>
+                {{ recipe.allergy }}
+            </p>
+
+            <a href="/recipe/{{ recipe.id }}"
+               class="btn btn-info">
+               View
+            </a>
+
+            <a href="/edit_recipe/{{ recipe.id }}"
+               class="btn btn-warning">
+               Edit
+            </a>
+
+            <a href="/delete_recipe/{{ recipe.id }}"
+               class="btn btn-danger">
+               Delete
+            </a>
+            <a href="/favorite/{{ recipe.id }}"
+   class="btn btn-secondary mt-2">
+   ⭐ Favorite
+</a>
+
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}

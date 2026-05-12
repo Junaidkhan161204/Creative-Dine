@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Creative Dine</title>
+
+    <!-- BOOTSTRAP -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- CUSTOM CSS -->
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+
+    <div class="container">
+
+        <a class="navbar-brand fw-bold"
+           href="/">
+           🍽 Creative Dine
+        </a>
+
+        <div>
+
+            <a href="/dashboard"
+               class="btn btn-outline-light me-2">
+               Dashboard
+            </a>
+
+            <a href="/add_recipe"
+               class="btn btn-warning me-2">
+               Add Recipe
+            </a>
+            <a href="/profile"
+                class="btn btn-info me-2">
+                Profile
+            </a>
+
+            <button onclick="toggleDarkMode()"
+        class="btn btn-secondary me-2">
+
+    🌙 Dark Mode
+
+</button>
+
+            <a href="/logout"
+               class="btn btn-danger">
+               Logout
+            </a>
+
+            
+
+        </div>
+
+    </div>
+
+</nav>
+
+<!-- CONTENT -->
+
+<div class="container mt-4">
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for msg in messages %}
+
+                <div class="alert alert-info">
+                    {{ msg }}
+                </div>
+
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    {% block content %}
+
+    {% endblock %}
+
+</div>
+<footer class="bg-dark text-white text-center p-3 mt-5">
+
+    <p>
+        © 2026 Creative Dine | Developed using Flask
+    </p>
+
+</footer>
+<script>
+
+function toggleDarkMode(){
+
+    document.body.classList.toggle('dark-mode');
+
+}
+
+</script>
+</body>
+</html>

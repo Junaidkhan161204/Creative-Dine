@@ -1,0 +1,76 @@
+body{
+    background:#f4f6f9;
+}
+
+.navbar{
+    padding:15px;
+}
+
+.card{
+    border:none;
+    border-radius:15px;
+    overflow:hidden;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:scale(1.02);
+}
+
+.card img{
+    object-fit:cover;
+}
+
+.btn{
+    border-radius:10px;
+}
+
+footer{
+    margin-top:50px;
+}body{
+    background:#f4f6f9;
+}
+
+.navbar{
+    padding:15px;
+}
+
+.card{
+    border:none;
+    border-radius:15px;
+    overflow:hidden;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:scale(1.02);
+}
+
+.card img{
+    object-fit:cover;
+}
+
+.btn{
+    border-radius:10px;
+}
+
+footer{
+    margin-top:50px;
+}
+.dark-mode{
+    background-color:#121212;
+    color:white;
+}
+
+.dark-mode .card{
+    background-color:#1e1e1e;
+    color:white;
+}
+
+.dark-mode .navbar{
+    background-color:black !important;
+}
+
+.dark-mode footer{
+    background-color:black !important;
+}

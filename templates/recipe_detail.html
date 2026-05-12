@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card shadow p-4">
+
+    <img src="{{ url_for('static',
+    filename='uploads/' + recipe.image) }}"
+    height="400"
+    class="card-img-top mb-4">
+
+    <h1>{{ recipe.title }}</h1>
+
+    <p class="mt-3">
+        <strong>Allergy:</strong>
+        {{ recipe.allergy }}
+    </p>
+
+    <hr>
+
+    <h4>Ingredients</h4>
+
+    <p>{{ recipe.ingredients }}</p>
+
+    <hr>
+
+    <h4>Preparation Steps</h4>
+
+    <p>{{ recipe.steps }}</p>
+<hr>
+
+<h3>Comments</h3>
+
+<form method="POST"
+      action="/add_comment/{{ recipe.id }}">
+
+    <textarea name="text"
+              class="form-control mb-3"
+              placeholder="Write Comment"
+              required></textarea>
+
+    <button type="submit"
+            class="btn btn-primary mb-4">
+        Add Comment
+    </button>
+
+</form>
+
+{% for comment in comments %}
+
+<div class="card p-3 mb-2">
+
+    {{ comment.text }}
+
+</div>
+
+
+{% endfor %}
+   <a href="/download_pdf/{{ recipe.id }}"
+   class="btn btn-success mt-3">
+   Download PDF
+</a>
+
+<a href="/dashboard"
+   class="btn btn-dark mt-3">
+   Back
+</a>
+{% endblock %}
